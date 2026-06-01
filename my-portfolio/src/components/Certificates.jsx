@@ -25,6 +25,12 @@ const certificates = [
     date: "2026-05-27",
     image: "AI_Class.png",
   },
+  {
+    title: "AI FOR PROFESSIONAL/WORKERS: Transforming Professional Excellence Through Strategic AI Awareness and Digital Competence",
+    issuer: "DICT-ITU DTC Initiative",
+    date: "2026-05-25",
+    image: "AI_Awareness.png",
+  },
 ];
 
 export default function Certificates() {
