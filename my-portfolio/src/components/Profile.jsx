@@ -62,15 +62,15 @@ export default function Profile() {
         ✉️ jadelisondra101@gmail.com
       </a>
       
-      {/* GitHub Link */}
+      {/* Facebook Link */}
       <a 
-        href="https://github.com/jadoks" 
+        href="https://www.facebook.com/bubujadokk" 
         target="_blank" 
         rel="noopener noreferrer" 
         className="chip"
         style={{ textDecoration: 'none', color: 'inherit' }}
       >
-        🔗 github.com/jadoks
+        🔗 facebook.com/bubujadokk
       </a>
     </div>
   );
