@@ -61,7 +61,7 @@ export default function App() {
 
           <div className="brand-info">
             <span>Jade</span>
-            <small>Beginner Developer</small>
+            <small>Lazy Developer</small>
           </div>
         </div>
 
