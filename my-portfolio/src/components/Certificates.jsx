@@ -31,6 +31,12 @@ const certificates = [
     date: "2026-05-25",
     image: "AI_Awareness.png",
   },
+  {
+  title: "TESDA – Data Analytics NC III",
+  issuer: "Call Center Academy",
+  date: "2026-06-10",
+  image: "Data_Analystics_NC_III.jpg",
+  },
 ];
 
 export default function Certificates() {

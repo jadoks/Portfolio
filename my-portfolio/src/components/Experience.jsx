@@ -3,7 +3,7 @@ import React from 'react';
 const projects = [
   {
     title: 'TESDA - Data Analytics NC III',
-    desc: 'Demonstrated proficiency in data management, interpretation, and structural problem-solving. Analyzed complex datasets to extract actionable insights, performed thorough data cleaning, and designed functional data visualizations to present findings clearly to stakeholders.',
+    desc: 'Completed a TESDA-registered 120-hour Data Analytics Level III training, building expertise in preparing and analyzing datasets, summarizing information, creating meaningful data visualizations, and applying statistical concepts to support informed decision-making while maintaining workplace quality and professional standards.',
   },
 
 ];
