@@ -79,7 +79,7 @@ export const projects = [
     title: "StudyTrack",
     desc: "A class & schedule tracker for students.",
     image: "/StudyTrack.png",
-    tech: ["React", "JavaScript", "CSS"],
+    tech: ["HTML", "JavaScript", "CSS", "PHP", "MySQL"],
     github: "https://github.com/jadoks/StudyTrack", // REPLACE_ME
     live: "", // REPLACE_ME: add live demo URL if deployed
   },
@@ -87,7 +87,7 @@ export const projects = [
     title: "VroomEase",
     desc: "A vehicle rental system.",
     image: "/VroomEase.png",
-    tech: ["React", "Node.js", "Database"],
+    tech: ["HTML", "JavaScript", "CSS", "PHP", "MySQL"],
     github: "https://github.com/jadoks/VroomEase", // REPLACE_ME
     live: "",
   },
@@ -95,7 +95,7 @@ export const projects = [
     title: "ParseIT Hub",
     desc: "LMS platform with AI-powered tools.",
     image: "/ParseITHub.png",
-    tech: ["React", "AI Integration", "LMS"],
+    tech: ["React Native + Expo", "Node.js", "Firebase"],
     github: "https://github.com/jadoks/ParseITHub", // REPLACE_ME
     live: "",
   },
