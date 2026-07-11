@@ -63,9 +63,9 @@ export default function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16"
     >
       {/* Ambient glow blobs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/20 blur-[100px] animate-blob" />
-        <div className="absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-secondary/20 blur-[100px] animate-blob [animation-delay:2s]" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
+        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl animate-blob will-change-transform" />
+        <div className="absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-secondary/20 blur-3xl animate-blob [animation-delay:2s] will-change-transform" />
       </div>
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8">

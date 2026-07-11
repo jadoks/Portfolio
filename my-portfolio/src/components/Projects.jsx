@@ -25,6 +25,8 @@ export default function Projects() {
                 <img
                   src={proj.image}
                   alt={`${proj.title} preview`}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 flex items-center justify-center gap-3 bg-bg/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
