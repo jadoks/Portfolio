@@ -140,10 +140,10 @@ export const certificates = [
     image: "/Data_Analystics_NC_III.webp",
   },
   {
-    title: "Operating System Basics",
+    title: "Operating Systems Basics",
     issuer: "Cisco Networking Academy",
     date: "2026-09-10",
-    image: "/Operating_System_Basics.jpg",
+    image: "/Operating_Systems_Basics.jpg",
   },
 ];
 
