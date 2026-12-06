@@ -57,25 +57,12 @@ const intents = [
     }),
   },
   {
-    id: "nickname",
-    patterns: [
-      [/\bnick ?names?\b/, 5],
-      [/\b(alias|goes by|also known|aka|called)\b/, 3],
-      [/\b(what|why|who).{0,20}jadok\b/, 3],
-      [/\bjadok.{0,12}(mean|stand|from)\b/, 5],
-    ],
-    reply: () => ({
-      text: `"${nickname}" is the nickname of ${profile.fullName}. You'll see it around this portfolio, and ${firstName} and ${nickname} are the same person.`,
-      next: ["about", "capstone"],
-    }),
-  },
-  {
     id: "about",
     patterns: [
-      [/\bwho (is|'s) (jade|jadok|he|she)\b/, 4],
-      [/\bjadok\b/, 1],
-      [/\b(about|introduce|yourself|background|summary|bio|tell me)\b/, 2],
-      [/\bjade\b/, 1],
+      [/\bwho(?: is|'s| s) (jade|he|she)\b/, 4],
+      [/\b(introduce|yourself|background|summary|bio)\b/, 2],
+      [/\b(about|tell me)\b/, 0.5],
+      [/\bjade\b/, 0.5],
     ],
     reply: () => ({
       text: `${profile.fullName}, nicknamed "${nickname}", is a ${profile.yearLevel} BSIT student at Cebu Technological University – Argao Campus, graduating in ${profile.graduation}. Jade builds responsive, user-friendly web and mobile applications, and is the developer of the capstone project ParseIT Hub.`,
@@ -267,8 +254,18 @@ export const greeting = {
 
 const normalize = (q) => q.toLowerCase().replace(/[^a-z0-9+#./'\s-]/g, " ").replace(/\s+/g, " ").trim();
 
+// Questions about the name itself ("why Jadok?", "what's the nickname?").
+const nicknameQuestion = /\bnick ?names?\b|\b(alias|aka|goes by|also known)\b|\bjadok\b.{0,14}\b(mean|stand|short|from)\b|\b(why|how).{0,25}\bjadok\b/;
+
+const nicknameReply = () => ({
+  text: `"${nickname}" is the nickname of ${profile.fullName}. You'll see it around this portfolio, and ${firstName} and ${nickname} are the same person.`,
+  next: ["about", "capstone"],
+});
+
 export function getReply(query) {
-  const q = normalize(query);
+  if (nicknameQuestion.test(normalize(query))) return nicknameReply();
+  // Everywhere else the nickname means the same person, so answer from the same data.
+  const q = normalize(query).replace(/\bjadok('s)?\b/g, "jade$1");
   // A chip click sends its id directly.
   let best = null;
   let bestScore = 0;
