@@ -9,7 +9,7 @@ function TimelineBlock({ id, icon: Icon, eyebrow, title, items, renderItem }) {
       <Reveal>
         <span className="section-eyebrow">{eyebrow}</span>
         <h2 className="section-title">
-          <Icon className="text-primary" /> {title}
+          <Icon className="text-primary" /> <span>My <span className="title-accent">{title}.</span></span>
         </h2>
       </Reveal>
 

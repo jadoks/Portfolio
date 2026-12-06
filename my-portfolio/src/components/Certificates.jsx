@@ -12,7 +12,7 @@ export default function Certificates() {
       <Reveal>
         <span className="section-eyebrow">Proof of learning</span>
         <h2 className="section-title">
-          <HiOutlineBadgeCheck className="text-primary" /> Certificates
+          <HiOutlineBadgeCheck className="text-primary" /> <span>My <span className="title-accent">Certificates.</span></span>
         </h2>
         <p className="mb-10 max-w-2xl text-muted">
           Trainings and certifications I've completed. Click any card to preview it in full.

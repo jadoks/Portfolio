@@ -38,6 +38,8 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <nav
+        data-build="Navbar"
+        data-build-order="9"
         className={`mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300 sm:px-6 ${
           scrolled
             ? "border-white/10 bg-surface/80 shadow-lg backdrop-blur-xl"

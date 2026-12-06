@@ -4,7 +4,9 @@
 export const profile = {
   fullName: "Jade M. Lisondra",
   shortName: "Jadok",
-  tagline: "BSIT Student • Web Developer • UI/UX",
+  tagline: "4th-Year BSIT Student • Web Developer • UI/UX",
+  yearLevel: "4th-year",
+  graduation: "2027",
   bio:
     "I'm a BSIT student focused on building clean, responsive, and user-centered digital interfaces while continuously improving my skills in front-end and back-end technologies, and networking fundamentals.",
   location: "Argao, Cebu, Philippines",
@@ -94,10 +96,11 @@ export const projects = [
   {
     title: "ParseIT Hub",
     desc: "LMS platform with AI-powered tools.",
+    role: "Capstone Project",
     image: "/ParseITHub.webp",
     tech: ["React Native + Expo", "Node.js", "Firebase"],
     github: "https://github.com/jadoks/ParseITHub", // REPLACE_ME
-    live: "",
+    live: "https://parse-it-hub.vercel.app/",
   },
 ];
 

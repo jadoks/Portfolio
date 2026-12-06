@@ -9,11 +9,17 @@ import Projects from "./components/Projects.jsx";
 import Certificates from "./components/Certificates.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-import BackToTop from "./components/BackToTop.jsx";
+import PageBuilder from "./components/PageBuilder.jsx";
+import SectionDecor from "./components/SectionDecor.jsx";
+import PageTransition from "./components/PageTransition.jsx";
+import Chatbot from "./components/Chatbot.jsx";
 
 export default function App() {
   return (
     <>
+      <PageBuilder />
+      <SectionDecor />
+      <PageTransition />
       <ScrollProgress />
       <Navbar />
 
@@ -27,7 +33,7 @@ export default function App() {
       </main>
 
       <Footer />
-      <BackToTop />
+      <Chatbot />
     </>
   );
 }

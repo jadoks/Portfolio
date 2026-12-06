@@ -10,7 +10,7 @@ export default function Projects() {
       <Reveal>
         <span className="section-eyebrow">Things I've built</span>
         <h2 className="section-title">
-          <HiOutlineFolder className="text-primary" /> Projects
+          <HiOutlineFolder className="text-primary" /> <span>Featured <span className="title-accent">Projects.</span></span>
         </h2>
         <p className="mb-10 max-w-2xl text-muted">
           A selection of academic and personal projects I've designed and developed.
@@ -20,7 +20,7 @@ export default function Projects() {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((proj, i) => (
           <Reveal key={proj.title} delay={i * 0.1}>
-            <article className="card group h-full overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+            <article className="card group relative h-full overflow-hidden transition-transform duration-300 hover:-translate-y-1">
               <div className="relative aspect-video overflow-hidden">
                 <img
                   src={proj.image}
@@ -29,13 +29,13 @@ export default function Projects() {
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 flex items-center justify-center gap-3 bg-bg/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-3 bg-bg/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
                   {proj.github && (
                     <a
                       href={proj.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-text hover:bg-primary"
+                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-text hover:bg-primary"
                       aria-label={`${proj.title} GitHub repository`}
                     >
                       <FiGithub />
@@ -46,7 +46,7 @@ export default function Projects() {
                       href={proj.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-text hover:bg-primary"
+                      className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-text hover:bg-primary"
                       aria-label={`${proj.title} live demo`}
                     >
                       <FiExternalLink />
@@ -56,7 +56,26 @@ export default function Projects() {
               </div>
 
               <div className="p-5">
-                <strong className="text-lg text-text">{proj.title}</strong>
+                <strong className="text-lg text-text">
+                  {proj.live ? (
+                    <a
+                      href={proj.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="after:absolute after:inset-0 after:content-['']"
+                      aria-label={`Open ${proj.title} live site`}
+                    >
+                      {proj.title}
+                    </a>
+                  ) : (
+                    proj.title
+                  )}
+                </strong>
+                {proj.role && (
+                  <span className="ml-2 rounded-full border border-white/15 px-2 py-0.5 align-middle text-[11px] font-semibold uppercase tracking-wide text-primary">
+                    {proj.role}
+                  </span>
+                )}
                 <p className="mt-1.5 text-sm text-muted">{proj.desc}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {proj.tech.map((t) => (

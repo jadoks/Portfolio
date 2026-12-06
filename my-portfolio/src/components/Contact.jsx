@@ -59,7 +59,7 @@ export default function Contact() {
       <Reveal>
         <span className="section-eyebrow">Get in touch</span>
         <h2 className="section-title">
-          <HiOutlineMail className="text-primary" /> Contact
+          <HiOutlineMail className="text-primary" /> <span>Contact <span className="title-accent">Me.</span></span>
         </h2>
         <p className="mb-10 max-w-2xl text-muted">
           Have a project, an opportunity, or just want to say hi? Send me a message below.

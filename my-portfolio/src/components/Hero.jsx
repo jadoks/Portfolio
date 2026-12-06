@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   HiOutlineMail,
   HiOutlineLocationMarker,
@@ -7,7 +7,7 @@ import {
   HiOutlineChevronDown,
 } from "react-icons/hi";
 import { FiGithub, FiFacebook, FiLinkedin } from "react-icons/fi";
-import { profile } from "../data/portfolioData";
+import { profile, interests } from "../data/portfolioData";
 
 function useTypingEffect(words, { typingSpeed = 130, deletingSpeed = 70, pause = 4000 } = {}) {
   const [text, setText] = useState("");
@@ -46,6 +46,8 @@ function useTypingEffect(words, { typingSpeed = 130, deletingSpeed = 70, pause =
 }
 
 export default function Hero() {
+  const { scrollY } = useScroll();
+  const bgX = useTransform(scrollY, [0, 700], [0, -180]);
   const typedName = useTypingEffect([profile.fullName, profile.shortName]);
 
   const emailHref = `mailto:${profile.email}?subject=${encodeURIComponent("Hello Jade!")}`;
@@ -68,15 +70,23 @@ export default function Hero() {
         <div className="absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-secondary/20 blur-3xl animate-blob [animation-delay:2s] will-change-transform" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-        >
-          <span className="section-eyebrow">Welcome to my portfolio</span>
+      {/* Giant outlined background word that slides as you scroll */}
+      <motion.div
+        aria-hidden="true"
+        style={{ x: bgX }}
+        data-build="Text" data-build-order="1"
+        className="hero-bgword pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap font-black uppercase leading-none"
+      >
+        Portfolio
+      </motion.div>
 
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-text sm:text-5xl">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8">
+        <motion.div
+          initial={false}
+        >
+          <span data-build="Label" data-build-order="4" className="inline-block section-eyebrow">Welcome to my portfolio</span>
+
+          <h1 data-build="Heading" data-build-order="3" className="text-4xl font-extrabold leading-tight tracking-tight text-text sm:text-5xl">
             Hi, I'm{" "}
             <span className="bg-gradient-to-r from-accent via-primary to-secondary bg-clip-text text-transparent">
               {typedName}
@@ -84,10 +94,10 @@ export default function Hero() {
             <span className="ml-1 inline-block w-[2px] animate-pulse bg-accent align-middle" style={{ height: "0.85em" }} />
           </h1>
 
-          <p className="mt-4 text-lg text-muted">{profile.tagline}</p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{profile.bio}</p>
+          <p data-build="Text" data-build-order="5" className="mt-4 text-lg text-muted">{profile.tagline}</p>
+          <p data-build="Paragraph" data-build-order="6" className="mt-4 max-w-xl text-base leading-relaxed text-muted">{profile.bio}</p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div data-build="Chips" data-build-order="7" className="mt-6 flex flex-wrap gap-3">
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.location)}`}
               target="_blank"
@@ -101,7 +111,16 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div data-build="Interests" data-build-order="7.5" className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Interests</span>
+            {interests.map((interest) => (
+              <span key={interest} className="chip">
+                {interest}
+              </span>
+            ))}
+          </div>
+
+          <div data-build="Buttons" data-build-order="8" className="mt-8 flex flex-wrap items-center gap-4">
             <a href="#contact" className="btn-primary">
               Contact Me
             </a>
@@ -127,12 +146,10 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={false}
           className="relative mx-auto"
         >
-          <div className="relative h-64 w-64 sm:h-80 sm:w-80">
+          <div data-build="Image" data-build-order="2" className="relative h-64 w-64 sm:h-80 sm:w-80">
             <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-br from-primary/40 to-secondary/30 blur-2xl" />
             <img
               src={profile.photo}
