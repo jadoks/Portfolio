@@ -4,6 +4,7 @@
 import { profile, skillCategories, interests, experience, education, projects, certificates } from "./portfolioData.js";
 
 const firstName = "Jade";
+const nickname = profile.shortName; // "Jadok"
 const allSkills = skillCategories.flatMap((c) => c.skills);
 const skillLevel = (re) => allSkills.find((s) => re.test(s.name));
 const projectsUsing = (re) => projects.filter((p) => p.tech.some((t) => re.test(t))).map((p) => p.title);
@@ -31,7 +32,7 @@ const intents = [
   {
     id: "greet",
     patterns: [[/\b(hi|hello|hey|yo|sup|hola|good (morning|afternoon|evening))\b/, 2]],
-    reply: () => ({ text: `Hi there! 👋 Ask me anything about ${firstName} — background, skills, projects or how to get in touch.`, next: ["about", "capstone", "skills"] }),
+    reply: () => ({ text: `Hi there! 👋 Ask me anything about ${firstName} (${nickname}) — background, skills, projects or how to get in touch.`, next: ["about", "capstone", "skills"] }),
   },
   {
     id: "thanks",
@@ -56,14 +57,28 @@ const intents = [
     }),
   },
   {
+    id: "nickname",
+    patterns: [
+      [/\bnick ?names?\b/, 5],
+      [/\b(alias|goes by|also known|aka|called)\b/, 3],
+      [/\b(what|why|who).{0,20}jadok\b/, 3],
+      [/\bjadok.{0,12}(mean|stand|from)\b/, 5],
+    ],
+    reply: () => ({
+      text: `"${nickname}" is the nickname of ${profile.fullName}. You'll see it around this portfolio, and ${firstName} and ${nickname} are the same person.`,
+      next: ["about", "capstone"],
+    }),
+  },
+  {
     id: "about",
     patterns: [
-      [/\bwho (is|'s) (jade|he|she)\b/, 4],
+      [/\bwho (is|'s) (jade|jadok|he|she)\b/, 4],
+      [/\bjadok\b/, 1],
       [/\b(about|introduce|yourself|background|summary|bio|tell me)\b/, 2],
       [/\bjade\b/, 1],
     ],
     reply: () => ({
-      text: `${profile.fullName} is a ${profile.yearLevel} BSIT student at Cebu Technological University – Argao Campus, graduating in ${profile.graduation}. Jade builds responsive, user-friendly web and mobile applications, and is the developer of the capstone project ParseIT Hub.`,
+      text: `${profile.fullName}, nicknamed "${nickname}", is a ${profile.yearLevel} BSIT student at Cebu Technological University – Argao Campus, graduating in ${profile.graduation}. Jade builds responsive, user-friendly web and mobile applications, and is the developer of the capstone project ParseIT Hub.`,
       links: [link("Download resume", profile.resumeUrl)],
       next: ["capstone", "skills", "education"],
     }),
@@ -247,7 +262,7 @@ const labels = {
 export const chipFor = (id) => ({ id, label: labels[id] || id });
 export const startChips = ["about", "capstone", "skills", "projects", "education", "contact"].map(chipFor);
 export const greeting = {
-  text: `Hi! I'm ${firstName}'s portfolio assistant. Ask me about ${firstName}'s background, skills and projects (including the ParseIT Hub capstone), or how to get in touch.`,
+  text: `Hi! I'm ${firstName}'s (${nickname}'s) portfolio assistant. Ask me about ${firstName}'s background, skills and projects (including the ParseIT Hub capstone), or how to get in touch.`,
 };
 
 const normalize = (q) => q.toLowerCase().replace(/[^a-z0-9+#./'\s-]/g, " ").replace(/\s+/g, " ").trim();
